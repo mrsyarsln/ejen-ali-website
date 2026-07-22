@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M.A.T.A News & Updates</title>
+  <style>
+    /* Reset & Dark Theme */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0b0b0b;
+      color: #fff;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* --- FULL-PAGE BACKGROUND IMAGE WITH LOW OPACITY --- */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      
+      background-image: url('img/bg5.jpg');
+      
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: fixed;
+      opacity: 0.15; /* Low opacity around 15% */
+      pointer-events: none; /* Allows clicks to pass through */
+      z-index: -1; /* Placed behind all content */
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px 60px 20px 60px;
+    }
+
+    .header-content {
+      text-align: left;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      color: #00e5ff;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #888;
+    }
+
+    /* Audio Toggle Button Custom Styling & Interactive Switch Effects */
+    .action-btn {
+      background: rgba(2, 10, 20, 0.8);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      color: #00e5ff;
+      padding: 8px 18px;
+      font-family: Arial, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 4px;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.15);
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .action-btn.audio-btn {
+      min-width: 140px;
+      justify-content: center;
+    }
+
+    .action-btn.audio-btn.sound-on {
+      background: rgba(0, 229, 255, 0.3);
+      border-color: #00e5ff;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.7);
+    }
+
+    .action-btn.audio-btn.sound-off {
+      background: rgba(2, 10, 20, 0.8);
+      border-color: rgba(0, 229, 255, 0.4);
+      color: #8892b0;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.15);
+    }
+
+    .action-btn:hover {
+      background: rgba(0, 229, 255, 0.2);
+      border-color: #00e5ff;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+    }
+
+    /* Horizontal Gallery Section */
+    .gallery-container {
+      display: flex;
+      gap: 30px;
+      overflow-x: auto;
+      padding: 40px 60px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none; /* Hide scrollbar for clean look */
+    }
+
+    .gallery-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Custom Futuristic Mouse Follower */
+    .mouse-follower {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 36px;
+      height: 36px;
+      border: 1px solid #00e5ff;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: width 0.2s, height 0.2s, border-color 0.2s, background-color 0.2s;
+      z-index: 1000;
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+    }
+
+    .mouse-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      background-color: #00e5ff;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 1001;
+    }
+
+    /* Individual News Card */
+    .news-card {
+      flex: 0 0 550px;
+      height: 380px;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      scroll-snap-align: center;
+      background-color: #1a1a1a;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .news-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.8;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .news-card:hover img {
+      transform: scale(1.03);
+      opacity: 1;
+    }
+
+    /* Overlay Content inside the card */
+    .card-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 30px;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+      pointer-events: none;
+    }
+
+    .card-info span {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #00e5ff;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .card-info h3 {
+      font-size: 1.8rem;
+      color: #fff;
+    }
+
+    /* Read Button Link on Card */
+    .read-btn {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      width: 45px;
+      height: 45px;
+      background-color: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(5px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: #fff;
+      text-decoration: none;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      z-index: 2;
+    }
+
+    .news-card:hover .read-btn {
+      background-color: #00e5ff;
+      color: #000;
+    }
+
+    /* Simple Bottom-Left Back Link */
+    .bottom-back-link {
+      position: fixed;
+      bottom: 30px;
+      left: 50px;
+      z-index: 30;
+      color: #00e5ff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: background 0.3s;
+      font-family: Arial, sans-serif;
+    }
+
+    .bottom-back-link:hover {
+      background: rgba(0, 229, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+
+  <header>
+    <div class="header-content">
+      <h1>NEWS M.A.T.A</h1>
+      <p>Scroll horizontally to check the latest agency announcements.</p>
+    </div>
+    <button class="action-btn audio-btn sound-off" id="audioToggleBtn" onclick="toggleAudio()">
+      <span id="audioIcon">🔇</span> <span id="audioText">Sound Off</span>
+    </button>
+  </header>
+
+  <!-- Bottom Left Back Link -->
+  <a href="home.html" class="bottom-back-link">&larr; Back</a>
+
+  <!-- Horizontal Scroll Gallery -->
+  <div class="gallery-container">
+    
+    <!-- News Card 1 -->
+    <div class="news-card">
+      <img src="news1.png" alt="Ejen Ali MLBB M7">
+      <a href="https://www.xtra.com.my/ejen-ali-cipta-sejarah-muncul-di-pentas-dunia-kejohanan-mlbb-m7/" target="_blank" rel="noopener noreferrer" class="read-btn" aria-label="Read Article">&rarr;</a>
+      <div class="card-info">
+        <span>Global Stage &bull; Esports</span>
+        <h3>Ejen Ali Cipta Sejarah Di Pentas Dunia MLBB M7</h3>
+      </div>
+    </div>
+
+    <!-- News Card 2 -->
+    <div class="news-card">
+      <img src="news2.png" alt="Muzik Video Penjuara">
+      <a href="https://www.xtra.com.my/muzik-video-rasmi-penjuara-dilancar-lagu-tema-filem-ejen-ali-the-movie-2-tersenarai-dalam-carta-muzik-muzik-40/" target="_blank" rel="noopener noreferrer" class="read-btn" aria-label="Read Article">&rarr;</a>
+      <div class="card-info">
+        <span>Soundtrack &bull; Muzik Muzik 40</span>
+        <h3>Muzik Video Rasmi Penjuara Dilancar</h3>
+      </div>
+    </div>
+
+    <!-- News Card 3 -->
+    <div class="news-card">
+      <img src="news3.png" alt="Ejen Ali The Movie 2 Box Office">
+      <a href="https://www.xtra.com.my/ejen-ali-the-movie-2-raih-rm21-9-juta-tawan-musim-cuti-sekolah/" target="_blank" rel="noopener noreferrer" class="read-btn" aria-label="Read Article">&rarr;</a>
+      <div class="card-info">
+        <span>Box Office &bull; Milestone</span>
+        <h3>Ejen Ali The Movie 2 Raih RM21.9 Juta</h3>
+      </div>
+    </div>
+
+    <!-- News Card 4 -->
+    <div class="news-card">
+      <img src="news4.png" alt="Ejen Ali The Movie 2 Record Breaking">
+      <a href="https://www.xtra.com.my/rm55-1-juta-ejen-ali-the-movie-2-raih-kutipan-filem-animasi-tempatan-antarabangsa-tertinggi-sepanjang-zaman/" target="_blank" rel="noopener noreferrer" class="read-btn" aria-label="Read Article">&rarr;</a>
+      <div class="card-info">
+        <span>Record Breaking &bull; Animation</span>
+        <h3>RM55.1 Juta Kutipan Tertinggi Sepanjang Zaman</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // --- BACKGROUND AUDIO PERSISTENT LOGIC ---
+    const bgAudio = document.getElementById('bgAudio');
+    const audioToggleBtn = document.getElementById('audioToggleBtn');
+    const audioIcon = document.getElementById('audioIcon');
+    const audioText = document.getElementById('audioText');
+
+    // Restore playback time and playing state on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTime = localStorage.getItem('ejenAliAudioTime');
+      const isPlaying = localStorage.getItem('ejenAliAudioPlaying') === 'true';
+
+      if (savedTime) {
+        bgAudio.currentTime = parseFloat(savedTime);
+      }
+
+      if (isPlaying) {
+        bgAudio.play().then(() => {
+          updateAudioUI(true);
+        }).catch(error => {
+          console.log("Autoplay prevented:", error);
+          updateAudioUI(false);
+          localStorage.setItem('ejenAliAudioPlaying', 'false');
+        });
+      } else {
+        updateAudioUI(false);
+      }
+    });
+
+    // Save current playback timestamp continuously so it persists across pages
+    setInterval(() => {
+      if (!bgAudio.paused) {
+        localStorage.setItem('ejenAliAudioTime', bgAudio.currentTime);
+      }
+    }, 500);
+
+    // Single-click toggle action to switch between Sound On and Sound Off
+    function toggleAudio() {
+      if (bgAudio.paused) {
+        bgAudio.play().then(() => {
+          updateAudioUI(true);
+          localStorage.setItem('ejenAliAudioPlaying', 'true');
+        }).catch(err => console.log("Playback error:", err));
+      } else {
+        bgAudio.pause();
+        updateAudioUI(false);
+        localStorage.setItem('ejenAliAudioPlaying', 'false');
+      }
+    }
+
+    // Update button visual state, icons, and text dynamically
+    function updateAudioUI(isPlaying) {
+      if (isPlaying) {
+        audioIcon.textContent = '🔊';
+        audioText.textContent = 'Sound On';
+        audioToggleBtn.classList.remove('sound-off');
+        audioToggleBtn.classList.add('sound-on');
+      } else {
+        audioIcon.textContent = '🔇';
+        audioText.textContent = 'Sound Off';
+        audioToggleBtn.classList.remove('sound-on');
+        audioToggleBtn.classList.add('sound-off');
+      }
+    }
+  </script>
+
+</body>
+</html>
